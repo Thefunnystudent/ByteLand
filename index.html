@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>ByteLand – Insula Calculatorului</title>
+  <meta name="description" content="Joc 3D educațional despre arhitectura calculatoarelor și limbaje de programare. Explorează, rezolvă puzzle-uri și câștigă insigne!">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' rx='14' fill='%230f172a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%2322d3ee' font-family='monospace' font-weight='bold'>01</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="chat" aria-live="polite"></div>
+  <div id="topbar">
+    <button id="b-badges" class="tb" title="Insigne (B)">🏅</button>
+    <button id="b-help" class="tb" title="Ajutor">❓</button>
+    <button id="b-sound" class="tb" title="Sunet">🔊</button>
+  </div>
+  <div id="stats">
+    <div id="st-name">Jucător</div>
+    <div class="st-row"><span>Bytes</span><b id="st-bytes">0</b></div>
+    <div class="st-row"><span>Insigne</span><b id="st-badges">0/12</b></div>
+  </div>
+  <div id="zone-banner"></div>
+  <div id="prompt"><kbd>E</kbd><span id="prompt-text"></span></div>
+  <div id="toast"></div>
+
+  <!-- Controale pe telefon -->
+  <div id="touch">
+    <div id="joy"><div id="joy-knob"></div></div>
+    <button id="btn-act">E</button>
+    <button id="btn-jump">⤒</button>
+  </div>
+
+  <!-- Fereastră modală (dialoguri, quiz, magazin) -->
+  <div id="modal" class="hidden"><div id="modal-card" class="card" role="dialog" aria-modal="true"></div></div>
+
+  <!-- Ecran de start -->
+  <div id="start">
+    <div class="start-card">
+      <div class="logo"><span class="bits">01</span>BYTELAND</div>
+      <p class="tagline">Insula Calculatorului – explorează un calculator uriaș, învață cum funcționează procesorul, memoria, biții și limbajele de programare!</p>
+      <div class="start-grid">
+        <div class="avatar-preview" aria-hidden="true">
+          <div class="pv-head"><i></i><i></i><u></u></div>
+          <div class="pv-body"><div class="pv-arm" id="pv-arms"></div><div id="pv-shirt"></div><div class="pv-arm"></div></div>
+          <div id="pv-pants"></div>
+        </div>
+        <div class="start-form">
+          <label for="name-input">Numele tău</label>
+          <input id="name-input" maxlength="16" placeholder="ex: Coder2025" autocomplete="off">
+          <label>Tricou</label>
+          <div id="shirt-swatches" class="swatches"></div>
+          <label>Pantaloni</label>
+          <div id="pants-swatches" class="swatches"></div>
+        </div>
+      </div>
+      <button id="play-btn" class="btn primary big" disabled>▶ Joacă</button>
+      <div id="loading">Se construiește lumea...</div>
+      <p class="hint">Calculator: WASD + Spațiu + mouse • Telefon: joystick + butoane</p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    if (!window.THREE) {
+      document.getElementById('loading').textContent = 'Nu s-a putut încărca biblioteca 3D (three.js). Verifică conexiunea la internet și reîncarcă pagina.';
+    }
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/world2.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
